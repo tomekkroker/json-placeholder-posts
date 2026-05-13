@@ -59,7 +59,11 @@ public class JsonPlaceholderPostsApplication {
         PostExportService postExportService = new PostExportService(apiClient, postFileWriter);
 
         int exportedPosts = postExportService.exportPosts();
-        System.out.printf("Saved %d posts to %s%n", exportedPosts, outputDirectory.toAbsolutePath());
+        System.out.printf(
+                "Saved %d posts to %s%n",
+                exportedPosts,
+                outputDirectory.toAbsolutePath()
+        );
     }
 
     private static Map<String, String> parseArguments(String[] args) {

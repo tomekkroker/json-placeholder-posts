@@ -79,7 +79,11 @@ class JsonPlaceholderClientTest {
         assertThrows(RuntimeException.class, client::fetchPosts);
     }
 
-    private static void respond(HttpExchange exchange, int statusCode, String body) throws IOException {
+    private static void respond(
+            HttpExchange exchange,
+            int statusCode,
+            String body
+    ) throws IOException {
         byte[] responseBody = body.getBytes();
         exchange.sendResponseHeaders(statusCode, responseBody.length);
         try (exchange; OutputStream outputStream = exchange.getResponseBody()) {

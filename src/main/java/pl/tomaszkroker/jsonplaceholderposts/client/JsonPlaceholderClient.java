@@ -43,14 +43,20 @@ public class JsonPlaceholderClient implements PostProvider {
         try {
             response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
         } catch (IOException exception) {
-            throw new UncheckedIOException("Failed to download posts from JSONPlaceholder.", exception);
+            throw new UncheckedIOException(
+                    "Failed to download posts from JSONPlaceholder.",
+                    exception
+            );
         } catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException("Request for posts was interrupted.", exception);
         }
 
         if (response.statusCode() != 200) {
-            throw new IllegalStateException("Unexpected response status while downloading posts: " + response.statusCode());
+            throw new IllegalStateException(
+                    "Unexpected response status while downloading posts: "
+                            + response.statusCode()
+            );
         }
 
         try {

@@ -24,7 +24,10 @@ public class PostFileWriter implements PostWriter {
             Files.createDirectories(outputDirectory);
             objectMapper.writeValue(resolveFilePath(post.id()).toFile(), post);
         } catch (IOException exception) {
-            throw new UncheckedIOException("Failed to save post with id " + post.id() + ".", exception);
+            throw new UncheckedIOException(
+                    "Failed to save post with id " + post.id() + ".",
+                    exception
+            );
         }
     }
 
