@@ -12,5 +12,8 @@
     <module name="TreeWalker">
         <module name="AvoidStarImport"/>
         <module name="UnusedImports"/>
+        <module name="NeedBraces"/>
+        <module name="EmptyBlock"/>
+        <module name="OneStatementPerLine"/>
     </module>
 </module>
