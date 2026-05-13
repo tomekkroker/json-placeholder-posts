@@ -23,34 +23,43 @@ public class JsonPlaceholderPostsApplication {
 
     public static void main(String[] args) {
         try {
-            Map<String, String> arguments = parseArguments(args);
-            Path outputDirectory = Path.of(arguments.getOrDefault("output-dir",
-                    DEFAULT_OUTPUT_DIRECTORY.toString()));
-            String baseUrl = arguments.getOrDefault("base-url", DEFAULT_BASE_URL);
-
-            ObjectMapper objectMapper = new ObjectMapper()
-                    .enable(SerializationFeature.INDENT_OUTPUT);
-
-            HttpClient httpClient = HttpClient.newBuilder()
-                    .connectTimeout(CONNECT_TIMEOUT)
-                    .build();
-
-            JsonPlaceholderClient apiClient = new JsonPlaceholderClient(
-                    httpClient,
-                    objectMapper,
-                    baseUrl,
-                    REQUEST_TIMEOUT
-            );
-
-            PostFileWriter postFileWriter = new PostFileWriter(objectMapper, outputDirectory);
-            PostExportService postExportService = new PostExportService(apiClient, postFileWriter);
-
-            int exportedPosts = postExportService.exportPosts();
-            System.out.printf("Exported %d posts to %s%n", exportedPosts, outputDirectory.toAbsolutePath());
+            run(args);
+        } catch (IllegalArgumentException exception) {
+            System.err.println("Invalid input: " + exception.getMessage());
+            printUsage();
+            System.exit(2);
         } catch (RuntimeException exception) {
-            System.err.printf("Application failed: %s%n", exception.getMessage());
+            System.err.println("Error: " + exception.getMessage());
+            exception.printStackTrace(System.err);
             System.exit(1);
         }
+    }
+
+    private static void run(String[] args) {
+        Map<String, String> arguments = parseArguments(args);
+        Path outputDirectory = Path.of(arguments.getOrDefault("output-dir",
+                DEFAULT_OUTPUT_DIRECTORY.toString()));
+        String baseUrl = arguments.getOrDefault("base-url", DEFAULT_BASE_URL);
+
+        ObjectMapper objectMapper = new ObjectMapper()
+                .enable(SerializationFeature.INDENT_OUTPUT);
+
+        HttpClient httpClient = HttpClient.newBuilder()
+                .connectTimeout(CONNECT_TIMEOUT)
+                .build();
+
+        JsonPlaceholderClient apiClient = new JsonPlaceholderClient(
+                httpClient,
+                objectMapper,
+                baseUrl,
+                REQUEST_TIMEOUT
+        );
+
+        PostFileWriter postFileWriter = new PostFileWriter(objectMapper, outputDirectory);
+        PostExportService postExportService = new PostExportService(apiClient, postFileWriter);
+
+        int exportedPosts = postExportService.exportPosts();
+        System.out.printf("Saved %d posts to %s%n", exportedPosts, outputDirectory.toAbsolutePath());
     }
 
     private static Map<String, String> parseArguments(String[] args) {
@@ -76,5 +85,9 @@ public class JsonPlaceholderPostsApplication {
         }
 
         return arguments;
+    }
+
+    private static void printUsage() {
+        System.err.println("Usage: --base-url=<url> --output-dir=<path>");
     }
 }

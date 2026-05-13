@@ -82,10 +82,8 @@ class JsonPlaceholderClientTest {
     private static void respond(HttpExchange exchange, int statusCode, String body) throws IOException {
         byte[] responseBody = body.getBytes();
         exchange.sendResponseHeaders(statusCode, responseBody.length);
-        try (OutputStream outputStream = exchange.getResponseBody()) {
+        try (exchange; OutputStream outputStream = exchange.getResponseBody()) {
             outputStream.write(responseBody);
-        } finally {
-            exchange.close();
         }
     }
 }

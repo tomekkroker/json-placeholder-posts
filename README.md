@@ -15,6 +15,13 @@ mvn clean package
 mvn exec:java
 ```
 
+## Optional Arguments
+
+```bash
+mvn exec:java -Dexec.args="--output-dir=tmp/posts"
+mvn exec:java -Dexec.args="--base-url=https://jsonplaceholder.typicode.com --output-dir=tmp/posts"
+```
+
 ## Tests
 
 ```bash
